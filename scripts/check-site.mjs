@@ -16,7 +16,7 @@ const html = files.filter(
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
 const index = await readFile('dist/sitemap-index.xml', 'utf8');
 const robots = await readFile('dist/robots.txt', 'utf8');
-const origin = 'https://rheinixl.github.io';
+const origin = 'https://xiaostuartlin.com';
 assert(index.includes('<loc>' + origin + '/sitemap-0.xml</loc>'));
 assert(robots.includes('Sitemap: ' + origin + '/sitemap-index.xml'));
 const urls = new Set(
@@ -94,6 +94,8 @@ for (const path of html) {
     (entry) => entry['@type'] === 'Person',
   );
   assert.equal(person?.name, 'Stuart Lin');
+  assert.equal(person.url, origin + '/');
+  assert.equal(person['@id'], origin + '/#stuart-lin');
   assert.equal(person.alternateName, 'Xiao Lin');
   assert.equal(person.affiliation.name, 'Emory University');
   assert.deepEqual(person.sameAs.map((url) => new URL(url).hostname).sort(), [

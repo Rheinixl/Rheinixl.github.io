@@ -1,6 +1,6 @@
 # Stuart Lin’s portfolio
 
-Seven static Astro pages and a custom 404 page for the root of `https://rheinixl.github.io/`. All the content and navigation links render to HTML. A small script controls the mobile menu. Lora, Inter and IBM Plex Mono are served locally, with their licenses in `public/licenses/`.
+Seven static Astro pages and a custom 404 page for the root of `https://xiaostuartlin.com/`. All the content and navigation links render to HTML. A small script controls the mobile menu. Lora, Inter and IBM Plex Mono are served locally, with their licenses in `public/licenses/`.
 
 ## Local development
 
@@ -45,7 +45,7 @@ The output checks cover local links, fragments, assets referenced in HTML, title
 The repository target is `Rheinixl/Rheinixl.github.io`. The site has no path prefix. The [Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) and [GitHub workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) describe the underlying deployment.
 
 1. After approval, initialize Git if needed, check the staged files carefully, and push the source including `pnpm-lock.yaml`, `pnpm-workspace.yaml` and `.github/workflows/pages.yml` to the repository’s default branch. Keep the local reference and private directories untracked.
-2. In repository Settings → Pages, set the source to GitHub Actions.
+2. In repository Settings → Pages, use GitHub Actions as the source and `xiaostuartlin.com` as the custom domain. Enable Enforce HTTPS once the certificate is ready. [GitHub ignores the repository’s `CNAME` file for custom workflows](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), so leave it out.
 3. When publication is approved, open Actions → Deploy Astro to GitHub Pages → Run workflow on the default branch. The workflow is manual only. It uses Node 24 and pnpm, then uploads the static build and deploys it through the github-pages environment.
 4. Check all pages, social preview URLs, HTTPS, `/robots.txt` and `/sitemap-index.xml` on the live domain. Optionally submit the sitemap to Google Search Console. Search visibility depends on indexing.
 

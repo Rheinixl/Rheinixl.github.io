@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://rheinixl.github.io',
+  site: 'https://xiaostuartlin.com',
+  base: '/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap()],
