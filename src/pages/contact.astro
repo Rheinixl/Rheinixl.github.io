@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import { profiles } from '../data/profile';
+---
+<Site title="Contact Stuart Lin | Emory University" heading="Contact" description="Email Stuart Lin at Emory University or find his GitHub, LinkedIn, Google Scholar and Emory computer science directory links.">
+  <p class="intro">For research questions, collaboration or engineering opportunities, email is the best way to reach me.</p>
+  <div class="contacts">{profiles.map(([name,href,icon,text])=><a href={href}><Icon name={icon} size={27}/><span>{name}</span><span>{text}</span><Icon name="external" size={20}/></a>)}</div>
+</Site>

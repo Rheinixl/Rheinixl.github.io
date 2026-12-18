@@ -1,0 +1,34 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+---
+<Site title="Cursor Dynamics & Behavioral Biometrics | Stuart Lin" heading="Cursor dynamics" label="Research · Human–computer interaction" description="How Stuart Lin and Davide Fossati studied identity and movement in mouse traces, what their ICCE 2026 model found and where session flagging falls short.">
+  <p class="intro">When someone moves a mouse, which parts of the motion are distinctive to that person? Which change from moment to moment? At Emory University, I work with Dr. Davide Fossati on learning representations that help us tell the two apart.</p>
+  <section>
+    <div class="eyebrow">ICCE 2026 · Behavioral biometrics</div>
+    <h2>From short movements to a session signature</h2>
+    <p>We asked whether short sequences of mouse movements could tell us something consistent about a user across sessions. We also wanted to know whether we could recover the shape of the original path and flag sessions that deviated from a user’s typical behavior.</p>
+    <div class="steps">
+      <div><h3>01 &nbsp; Segment the traces</h3><p>We used the Balabit Mouse Dynamics Challenge dataset, which contains repeated sessions from 10 users. We split sessions before creating overlapping windows of 32 events to keep validation data separate. Each window includes normalized coordinates, displacement, velocity and interaction state.</p></div>
+      <div><h3>02 &nbsp; Separate the signals</h3><p>A bidirectional recurrent encoder produces one 32-dimensional identity vector per window and an eight-dimensional movement vector per event. Classification and contrastive training encourage windows from the same user to have similar identity vectors. An adversarial classifier discourages the movement vectors from encoding identity. A decoder uses both signals to predict normalized positions. The training loss also penalizes errors in displacement, direction and turning.</p></div>
+      <div><h3>03 &nbsp; Compare sessions</h3><p>We averaged the window-level identity means to represent each session. For each user, we used DBSCAN to remove isolated sessions from that user’s genuine training sessions. We scored each test session by its Euclidean distance to the nearest remaining reference for that user. A larger distance indicated less typical movement.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>What the model learned</h2>
+    <p>The two example reconstructions in the paper preserved the main paths and major turns. Across validation windows, mean direction cosine similarity was 0.9743 in normalized coordinates. Independent linear classifiers recovered identity with 46.2% balanced accuracy from the identity vectors and 23.2% from averaged movement vectors. Both beat the 10% chance level, so the separation was partial.</p>
+    <p>Removing the adversarial signal changed the model’s internal classifier substantially. The independent probe on movement vectors showed little change. That limits what we can conclude about how much identity information the training removed.</p>
+    <div class="results">
+      <div><h3>0.941 ROC-AUC</h3><p>Across 816 labeled sessions, the model generally ranked simulated impostors as more unusual than genuine users. The 95% bootstrap interval was 0.927–0.955.</p></div>
+      <div><h3>42.3% false positives</h3><p>We calibrated a threshold using only genuine development sessions, targeting 5% false positives. It flagged 42.3% of genuine test sessions and 99.5% of simulated impostor sessions.</p></div>
+    </div>
+    <p>That error rate rules out using the threshold for independent decisions. A flag could prompt human review, but it cannot establish misconduct. The simulated impostors came from other benchmark users, so performance against entirely new identities remains unknown.</p>
+    <a class="action" href="/publications/">Publication and conference PDF <Icon name="arrow"/></a>
+  </section>
+  <section>
+    <div class="eyebrow">Ongoing master’s thesis</div>
+    <h2>Personalized aim training</h2>
+    <p>Balabit records movement without labels for skill, practice history or task success. To study those relationships, I designed and implemented an IRB-approved browser study with five mouse-control tasks, interaction logs, self-reports and data-quality checks. I’m investigating how differences in learned movement patterns relate to task performance.</p>
+    <p>Future work could test adaptive thresholds, evaluate previously unseen users and track changes within a session. A longer-term question is whether these representations can help select practice exercises or offer useful feedback to individual learners.</p>
+  </section>
+</Site>

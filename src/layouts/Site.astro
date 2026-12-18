@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import { person } from '../data/profile';
+import { publications } from '../data/work';
+import { getImage } from 'astro:assets';
+import landscape from '../assets/valley.png';
+import portrait from '../assets/valley-mobile.png';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+interface Props { title: string; description: string; heading?: string; label?: string; notFound?: boolean }
+const { title, description, heading, label, notFound } = Astro.props;
+const home = Astro.url.pathname === '/';
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const art = await getImage({src: landscape, width: landscape.width, format:'webp', quality:88});
+const small = await getImage({src: landscape, width:1080, format:'webp', quality:84});
+const phone = home && await getImage({src: portrait, width:portrait.width, format:'webp', quality:85});
+const preview = await getImage({src:landscape, width:1200, height:630, format:'jpg', quality:86});
+const id = absolute('/#stuart-lin');
+const graph = {
+  '@context':'https://schema.org',
+  '@graph': [{
+    '@type':'Person', '@id':id, name:person.name, alternateName:person.alternate,
+    url:absolute('/'), affiliation:{'@type':'CollegeOrUniversity',name:person.university},
+    sameAs:[person.github,person.linkedin,person.scholar],
+    knowsAbout:['Human–computer interaction','Machine learning','Behavioral biometrics','Interactive systems'],
+  }, ...(Astro.url.pathname === '/publications/' ? publications.map(p => ({
+    '@type':'ScholarlyArticle', headline:p.title,
+    author:p.authors.map(name => name === person.byline ? {'@id':id} : {'@type':'Person',name}),
+    datePublished:String(p.year), isPartOf:{'@type':'CreativeWork',name:p.venue},
+    url:p.publisher, description:p.summary, identifier:p.doi,
+  })) : [])]
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    {notFound ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={canonical}/>}
+    <link rel="icon" type="image/svg+xml" href="/star.svg"/>
+    <link rel="sitemap" href="/sitemap-index.xml"/>
+    <meta name="theme-color" content="#191921"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:site_name" content={person.name}/>
+    {!notFound && <meta property="og:url" content={canonical}/>}
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={absolute(preview.src)}/>
+    <meta property="og:image:alt" content="A traveler overlooks a moonlit valley of ancient arches."/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content={title}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={absolute(preview.src)}/>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')}/>
+  </head>
+  <body class={home?'home':'inside'}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Navigation/>
+    <main id="main">
+      <div class="stage">
+        <picture class="landscape">
+          {phone && <source media="(max-width: 600px)" srcset={phone.src}/>}
+          <source media="(max-width: 780px) and (max-resolution: 1.5dppx)" srcset={small.src}/>
+          <img fetchpriority="high" width={landscape.width} height={landscape.height} src={art.src} alt=""/>
+        </picture>
+        {home ? <slot name="hero"/> : <div class="wrap page-heading">
+          <div class="eyebrow">{label ?? person.name}</div>
+          <h1>{heading}</h1>
+        </div>}
+      </div>
+      <div class="wrap content"><slot/></div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="/"><img src="/star.svg" width="26" height="26" alt=""/>{person.name}</a>
+      <a href="/cv/">View CV</a><a href="/contact/">Contact</a><a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="page" x2=".35" y2="1">
+      <stop stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#b3b3c1"/>
+    </linearGradient>
+  </defs>
+  <path fill="#20202d" d="M9 48h42v2H9zM12 10h4V6h22l9 9v32h-4v2H12z"/>
+  <path fill="#aaaabb" d="M13 11h27v37H13z"/>
+  <path fill="#626275" d="M15 11h26v36H15z"/>
+  <path fill="url(#page)" d="M17 7h20v2h2v2h2v2h2v2h2v30H17z"/>
+  <path fill="#fffaf0" d="M17 7h20v1H18v36h-1z"/>
+  <path fill="#777789" d="M36 7h1l8 8v2h-9z"/>
+  <path fill="#f9f5ed" d="M37 7h1v2h2v2h2v2h2v2h-7z"/>
+  <!-- Title, byline and two columns of abstract text. -->
+  <path fill="#49495b" d="M20 11h13v2H20z"/>
+  <path fill="#7d7d8e" d="M20 15h5v1h-5zM26 15h5v1h-5zM20 19h10v1H20zM20 21h10v1H20zM20 23h7v1h-7zM32 19h10v1H32zM32 21h10v1H32zM32 23h8v1h-8z"/>
+  <!-- Illustrative cursor path and sample points. -->
+  <path fill="#9797a8" d="M20 27h1v13h20v1H20zM25 28h1v12h-1zM31 28h1v12h-1zM37 28h1v12h-1zM21 32h20v1H21zM21 36h20v1H21z" opacity=".65"/>
+  <path fill="none" stroke="#454558" stroke-width="1.4" d="M23 37l4-6 5 3 6-6h3"/>
+  <path fill="#37374a" d="M22 36h2v2h-2zM26 30h3v3h-3zM31 33h2v2h-2zM37 27h3v3h-3z"/>
+  <path fill="#222230" d="M38 29h2l15 12v2h-6l4 6-5 3-4-7-5 5h-1z"/>
+  <path fill="#fffaf1" d="M40 33l11 8h-5l4 7-2 1-4-7-4 4z"/>
+  <path fill="#e6e4eb" d="M8 26h1v2h2v1H9v2H8v-2H6v-1h2zM52 10h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/>
+  <path fill="#a2a2b1" d="M5 37h1v1H5zM10 7h1v1h-1zM55 26h1v1h-1zM50 21h1v1h-1z"/>
+</svg>

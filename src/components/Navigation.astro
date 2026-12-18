@@ -1,0 +1,30 @@
+---
+import { nav, person } from '../data/profile';
+import Icon from './Icon.astro';
+---
+<header>
+  <a class="brand" href="/"><img src="/star.svg" width="36" height="36" alt="" />{person.name}</a>
+  <button type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation" hidden>
+    <Icon name="menu"/><Icon name="close"/>
+  </button>
+  <nav id="main-nav" aria-label="Main">
+    {nav.map(([name, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{name}</a>)}
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('header button')!;
+  toggle.hidden = false;
+  const setOpen = (open:boolean) => toggle.setAttribute('aria-expanded',String(open));
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  for (const event of ['click','focusin']) {
+    document.addEventListener(event, e => {
+      if (!(e.target as Element).closest('header')) setOpen(false);
+    });
+  }
+</script>

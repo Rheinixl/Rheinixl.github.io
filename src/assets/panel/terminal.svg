@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="screen" x2=".3" y2="1">
+      <stop stop-color="#424254"/>
+      <stop offset="1" stop-color="#20202c"/>
+    </linearGradient>
+  </defs>
+  <!-- Window frame and title bar. -->
+  <path fill="#1d1d28" d="M10 11h38v2h2v31h-2v2H10v-2H8V13h2z"/>
+  <path fill="#9696a9" d="M11 10h36v1h2v31h-2v1H11v-1H9V11h2z"/>
+  <path fill="#e6e4e4" d="M11 10h36v1h1v5H10v26H9V11h2z"/>
+  <path fill="#fffaf1" d="M11 10h36v1H11z"/>
+  <path fill="#555569" d="M12 12h2v2h-2zM16 12h2v2h-2zM20 12h2v2h-2zM41 13h4v1h-4z"/>
+  <path fill="#181825" d="M10 16h38v25H10z"/>
+  <path fill="url(#screen)" d="M11 17h36v23H11z"/>
+  <!-- Shell prompt and indented code. -->
+  <path fill="#fffaf0" d="M14 20h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-2h-1v-1h-1zM21 26h7v2h-7z"/>
+  <path fill="#acacbd" d="M14 31h6v1h-6zM22 31h9v1h-9zM17 34h8v1h-8zM27 34h5v1h-5zM14 37h4v1h-4z"/>
+  <!-- A shaded isometric mesh emerging from the editor. -->
+  <path fill="#1e1e2a" d="M32 31l12-6 12 6v14l-12 6-12-6z"/>
+  <path fill="#fffaf0" d="M34 32l10-5 10 5v11l-10 5-10-5z"/>
+  <path fill="#e0dfe4" d="M36 32l8-4 8 4-8 4z"/>
+  <path fill="#a7a7b9" d="M35 33l8 4v9l-8-4z"/>
+  <path fill="#64647a" d="M45 37l8-4v9l-8 4z"/>
+  <path fill="#c8c8d6" d="M35 33l8 4v2l-8-4zM45 37l8-4v1l-8 4z"/>
+  <path fill="#e8e6ea" d="M54 17h1v2h2v1h-2v2h-1v-2h-2v-1h2zM6 6h1v1h1v1H7v1H6V8H5V7h1z"/>
+  <path fill="#aaaaba" d="M16 48h1v1h-1zM26 5h1v1h-1zM51 8h1v1h-1zM58 27h1v1h-1zM5 35h1v1H5z"/>
+</svg>

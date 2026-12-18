@@ -1,0 +1,19 @@
+---
+import type { Publication } from '../data/work';
+import { person } from '../data/profile';
+import Icon from './Icon.astro';
+interface Props { publication: Publication }
+const { publication:p } = Astro.props;
+---
+<article class="paper">
+  <div class="mono">{p.year} · {p.short}</div>
+  <h3>{p.title}</h3>
+  <p class="authors">{p.authors.map((author,i)=><>{i>0 && ', '}{author===person.byline?<a href="/about/">{author}</a>:author}</>)}</p>
+  <p><em>{p.venue}</em></p>
+  <p>{p.summary}</p>
+  <div class="actions">
+    {p.publisher && <a class="action" href={p.publisher}>Conference PDF <Icon name="external" size={17}/></a>}
+    {p.doi && <a class="action" href={'https://doi.org/'+p.doi}>DOI <Icon name="external" size={17}/></a>}
+    {p.research && <a class="action" href={p.research}>Methods and findings <Icon name="arrow" size={17}/></a>}
+  </div>
+</article>

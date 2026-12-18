@@ -1,0 +1,32 @@
+---
+import Site from '../layouts/Site.astro';
+import Background from '../components/Background.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import { person } from '../data/profile';
+import { projects, publications } from '../data/work';
+---
+<Site title="Curriculum Vitae | Stuart Lin (Xiao Stuart Lin)" heading="Curriculum vitae" description="Education, research, peer-reviewed publications, software projects, experience and awards for Xiao Stuart Lin, computer science master’s student at Emory.">
+  <section>
+    <h2>{person.byline}</h2>
+    <p>Emory University · <a href={'mailto:'+person.email}>{person.email}</a></p>
+    <div class="actions">
+      <a class="action" href={'mailto:'+person.email+'?subject=CV%20request'}>Request PDF by email ↗</a>
+      <a class="action" href={person.github}>GitHub ↗</a>
+      <a class="action" href={person.linkedin}>LinkedIn ↗</a>
+      <a class="action" href={person.scholar}>Google Scholar ↗</a>
+    </div>
+  </section>
+  <Background/>
+  <section><h2>Peer-reviewed publications</h2>
+    {publications.map(publication=><PublicationEntry publication={publication}/>)}
+  </section>
+  <section><h2>Selected technical projects</h2>
+    {projects.slice(1).map(p=><div class="record"><div><h3>{p.title}</h3><p>{p.description}</p></div></div>)}
+    <a class="action" href="/projects/">Project technologies and code →</a>
+  </section>
+  <section><h2>Awards and leadership</h2>
+    <div class="record"><div><h3>Best Insight Award</h3><p>Emory ASA DataFest · Data analysis and interpretation</p></div><span class="mono">2025</span></div>
+    <div class="record"><div><h3>Coach, coordinator and player</h3><p>Emory League of Legends team · I coordinated training, strategy and performance analysis and contributed to consecutive EmoryCon championship wins.</p></div><span class="mono">2022–present</span></div>
+    <div class="record"><div><h3>Student-led lectures and presentations</h3><p>I co-taught a Research Methods in HCI class session and presented randomized 3-SAT algorithms in an algorithms course.</p></div><span class="mono">2025–2026</span></div>
+  </section>
+</Site>

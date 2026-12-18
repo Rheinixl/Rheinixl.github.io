@@ -1,0 +1,15 @@
+---
+import type { Project } from '../data/work';
+import Icon from './Icon.astro';
+interface Props { project: Project }
+const { project:p } = Astro.props;
+---
+<article class="project">
+  {p.thumbnail ? <img src={p.thumbnail} loading="lazy" width="480" height="240" alt=""/> : <div class="project-icon"><Icon name={p.icon} size={36}/></div>}
+  <div class="mono">{p.category}</div>
+  <h3>{p.title}</h3>
+  <p>{p.description}</p>
+  <ul class="tags">{p.technologies.map(t=><li>{t}</li>)}</ul>
+  {p.repo && <a class="action" href={p.repo}>View on GitHub <Icon name="external" size={17}/></a>}
+  {p.detail && <a class="action" href={p.detail}>Read about the research <Icon name="arrow" size={17}/></a>}
+</article>

@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import { publications } from '../data/work';
+import { person } from '../data/profile';
+---
+<Site title="Publications | Stuart Lin (Xiao Lin)" heading="Publications" description="Research by Stuart Lin, published as Xiao Stuart Lin, including his ICCE 2026 paper with Davide Fossati on identity flagging from cursor traces.">
+  <section>
+    <div class="section-title">
+      <h2>Conference papers</h2>
+      <a class="action" href={person.scholar}>Google Scholar ↗</a>
+    </div>
+    {publications.map(publication=><PublicationEntry publication={publication}/>)}
+  </section>
+</Site>

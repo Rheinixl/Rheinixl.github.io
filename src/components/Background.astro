@@ -1,0 +1,18 @@
+---
+import { degrees, experience, skills, person } from '../data/profile';
+interface Props { compact?: boolean }
+const { compact } = Astro.props;
+---
+<section>
+  <h2>Education</h2>
+  {degrees.map(([name,date])=><div class="record"><div><h3>{name}</h3><p>{person.university}</p></div><span class="mono">{date}</span></div>)}
+  <a class="action" href={person.directory}>Emory CS master’s student directory ↗</a>
+</section>
+<section>
+  <h2>Research and professional experience</h2>
+  {experience.filter((_,i)=>!compact || i===0 || i===3).map(([role,location,date,details])=><div class="record"><div><h3>{role}</h3><p>{location}</p><p>{details}</p></div><span class="mono">{date}</span></div>)}
+</section>
+<section>
+  <h2>Technical skills</h2>
+  <dl>{skills.map(([category,items])=><div class="skill"><dt>{category}</dt><dd>{items}</dd></div>)}</dl>
+</section>

@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import ProfilePanel from '../components/ProfilePanel.astro';
+import Icon from '../components/Icon.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects, publications } from '../data/work';
+import { person } from '../data/profile';
+import '../styles/home.css';
+---
+<Site title="Stuart Lin | Machine Learning & HCI at Emory University" description="Stuart Lin (Xiao Lin) studies computer science at Emory University. Explore his work in behavioral biometrics, human–computer interaction and game development.">
+  <Fragment slot="hero">
+    <div class="hero">
+      <div class="eyebrow">{person.name}</div>
+      <h1>Machine Learning, HCI,<br/>and Interactive Systems</h1>
+      <div class="subtitle">{person.degree} · {person.university}</div>
+      <p>I study how mouse movements reveal individual habits and build software for research, learning and play.</p>
+      <div class="buttons">
+        <a href="/research/"><Icon name="terminal"/>View Research<Icon name="arrow"/></a>
+        <a href="/projects/"><Icon name="code"/>Explore Projects<Icon name="arrow"/></a>
+      </div>
+    </div>
+    <ProfilePanel/>
+  </Fragment>
+  <section class="feature">
+    <div>
+      <div class="eyebrow">Featured research</div>
+      <h2>What can a cursor trace tell us?</h2>
+    </div>
+    <div>
+      <p>A sharp turn might reflect a player’s usual technique or a tricky target. My work in behavioral biometrics asks how to separate those two signals. For my master’s thesis at Emory, I’m investigating how that distinction could guide personalized aim training.</p>
+      <a class="action" href="/research/">Explore the study <Icon name="arrow"/></a>
+    </div>
+  </section>
+  <section>
+    <div class="section-title"><h2>Selected projects</h2><a class="action" href="/projects/">All projects <Icon name="arrow"/></a></div>
+    <div class="grid">{projects.slice(0,3).map(project=><ProjectCard project={project}/>)}</div>
+  </section>
+  <section>
+    <div class="section-title"><h2>Selected publication</h2><a class="action" href="/publications/">Publications <Icon name="arrow"/></a></div>
+    <PublicationEntry publication={publications[0]}/>
+  </section>
+</Site>

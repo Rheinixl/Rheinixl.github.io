@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+[Rr]eference/
+[Rr]eferences/
+[Pp]rivate/
+[Tt]mp/
+*.[pP][dD][fF]
+*.docx
+.npmrc
+*.pem
+*.key
+*.pfx
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Retired artwork retained only on the author's machine.
+/src/assets/scenes.png
+.env*
+*.log
+.pnpm-store/

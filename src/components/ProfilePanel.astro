@@ -1,0 +1,35 @@
+---
+import { person, profiles } from '../data/profile';
+import { publications, projects } from '../data/work';
+import Monogram from '../assets/panel/monogram.svg';
+import Paper from '../assets/panel/paper.svg';
+import Terminal from '../assets/panel/terminal.svg';
+import Letter from '../assets/panel/letter.svg';
+import Icon from './Icon.astro';
+const entries = [
+  ['Publications', 'Peer-reviewed research papers.', Paper, 'file', publications.length],
+  ['Projects', 'Research, prototypes and software.', Terminal, 'code', projects.length],
+  ['Contact', 'Get in touch or find me elsewhere.', Letter],
+] as const;
+---
+<aside class="panel" aria-label="Profile and quick links">
+  {[0,1,2,3].map(i => <svg class={'corner c'+i} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M0 32V17h4v-5h4V8h4V4h5V0h15M1 26h3v-5h4v-5h4v-4h4V8h5V4h5V1M5 5h5v5H5z"/>
+  </svg>)}
+  <div class="identity">
+    <Monogram class="monogram" aria-hidden="true"/>
+    <div><h2>{person.name}</h2><div class="mono">{person.degree}<br/>@ {person.university}</div></div>
+  </div>
+  <div class="interests">
+    {[['cube','Machine Learning'],['group','HCI'],['game','Interactive Systems']].map(([icon,topic])=><span><Icon name={icon}/>{topic}</span>)}
+  </div>
+  {entries.map(([label,desc,Illustration,icon,count]) => <div class="quick">
+    <Illustration class="thumbnail" aria-hidden="true"/>
+    <div>
+      <a class="quick-link" href={'/'+label.toLowerCase()+'/'}>{label}<Icon name="arrow"/></a>
+      <p>{desc}</p>
+      {icon ? <span class="count"><Icon name={icon} size={18}/>{count} {label.toLowerCase().slice(0,-1)}{count === 1 ? '' : 's'}</span>
+      : <div class="socials">{profiles.slice(0,4).map(([name,href,key])=><a href={href} aria-label={name} title={name}><Icon name={key}/></a>)}</div>}
+    </div>
+  </div>)}
+</aside>

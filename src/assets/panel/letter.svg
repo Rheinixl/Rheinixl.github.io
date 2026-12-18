@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="note" x2=".2" y2="1">
+      <stop stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#b3b3c2"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#e4e2e5"/>
+      <stop offset="1" stop-color="#9999ad"/>
+    </linearGradient>
+  </defs>
+  <path fill="#20202b" d="M11 23l7-5h28l7 5v23h-2v2H13v-2h-2zM9 46h46v1H9z"/>
+  <path fill="#aaaabd" d="M12 23l6-4h28l6 4v21H12z"/>
+  <path fill="#505064" d="M13 24l5-4h28l5 4v19H13z"/>
+  <!-- Letterhead and message. -->
+  <path fill="#343444" d="M17 12h30v28H17z"/>
+  <path fill="url(#note)" d="M18 11h28v28H18z"/>
+  <path fill="#fffdf5" d="M18 11h28v1H19v16h-1z"/>
+  <path fill="#606073" d="M22 15h9v2h-9zM40 14h1v1h1v1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v-1h1z"/>
+  <path fill="#888899" d="M22 20h20v1H22zM22 23h20v1H22zM22 26h14v1H22z"/>
+  <!-- Side flaps, seam and lower fold. -->
+  <path fill="#56566b" d="M12 23l15 10 4-3h2l4 3 15-10v21H12z"/>
+  <path fill="#c0bfcb" d="M12 24l14 10-14 10z"/>
+  <path fill="#9a9aae" d="M52 24L38 34l14 10z"/>
+  <path fill="#f8f3eb" d="M12 24l14 10-14-8zM52 24L38 34l14-8zM13 44l18-13h2l18 13v1H13z"/>
+  <path fill="url(#fold)" d="M14 44l17-12h2l17 12z"/>
+  <path fill="#838398" d="M14 45h36v1H14z"/>
+  <path fill="#eae7e8" d="M52 8h1v3h1v1h2v1h-2v1h-1v3h-1v-3h-1v-1h-2v-1h2v-1h1zM9 15h1v1h1v1h-1v1H9v-1H8v-1h1z"/>
+  <path fill="#aaaabc" d="M6 32h1v1H6zM13 8h1v1h-1zM56 34h1v1h-1zM58 20h1v1h-1zM26 6h1v1h-1z"/>
+</svg>

@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/work';
+import { person } from '../data/profile';
+---
+<Site title="Machine Learning, Esports & Game Projects | Stuart Lin" heading="Projects" description="Explore Stuart Lin’s cursor modeling, League of Legends draft prediction, C++ and SDL3 game prototype, recommendation system and computer graphics work.">
+  <section>
+    <div class="section-title"><h2>Research and development</h2><a class="action" href={person.github}>GitHub profile ↗</a></div>
+    <div class="grid">{projects.map(project=><ProjectCard project={project}/>)}</div>
+  </section>
+</Site>
