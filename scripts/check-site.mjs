@@ -5,7 +5,14 @@ import assert from 'node:assert/strict';
 const files = (await readdir('dist', { recursive: true })).map((path) =>
   path.split(sep).join('/'),
 );
-const html = files.filter((path) => path.endsWith('.html'));
+const verification = 'google0734d843bbbcbe0e.html';
+assert.equal(
+  await readFile(join('dist', verification), 'utf8'),
+  'google-site-verification: ' + verification,
+);
+const html = files.filter(
+  (path) => path.endsWith('.html') && path !== verification,
+);
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
 const index = await readFile('dist/sitemap-index.xml', 'utf8');
 const robots = await readFile('dist/robots.txt', 'utf8');
